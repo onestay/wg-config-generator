@@ -1,0 +1,11 @@
+[Interface]
+Address = {{ client.address }}/{{ wg.prefix_length }}
+DNS = {{ wg.dns|join(", ") }}
+PrivateKey = {{ client.privkey }}
+
+[Peer]
+PublicKey = {{ wg.pubkey }}
+PresharedKey = {{ client.psk }}
+AllowedIPs = {{ client.allowed_ips|join(", ") }}
+Endpoint = {{ wg.endpoint }}:{{ wg.listen_port }}
+PersistentKeepalive = 25
